@@ -1,6 +1,6 @@
 # Classifying arXiv papers from titles and abstracts
 
-**Private IEMS 304 coursework.** For personal review only. Do not share the code, data files or results with other students.
+**IEMS 304 coursework**
 
 Logistic regression scored **91.35% internal macro-F1** and **91.58% external macro-F1**. It led the five models on both evaluation sets. Macro-F1 gives each subject equal weight, so a strong result in one large category cannot dominate the average.
 
