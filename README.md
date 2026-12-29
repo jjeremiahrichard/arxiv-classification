@@ -1,7 +1,5 @@
 # Classifying arXiv papers from titles and abstracts
 
-**Private IEMS 304 coursework.** For personal review only. Do not share the code, data files or results with other students.
-
 Logistic regression scored **91.35% internal macro-F1** and **91.58% external macro-F1**. It led the five models on both evaluation sets. Macro-F1 gives each subject equal weight, so a strong result in one large category cannot dominate the average.
 
 [Portfolio case study](https://jjeremiahrichard.github.io/-Engineering-Portfolio/projects/arxiv/)
@@ -36,9 +34,9 @@ A robotics paper about perception can look like a vision paper. To measure how w
 
 The table comes from the [saved metrics](reference/metrics.csv). The [classification tree figure](reference/tree.pdf) shows the decision rules. I verified accuracy and macro-F1 against saved predictions for all five models on the training, internal test and external sets. Only logistic regression was refit during this review. It matched both reported scores. The internal gap between logistic regression and random forest was only 0.26 percentage points. A single split cannot establish that ranking on future papers.
 
-## Run the original pipeline privately
+## Run the original pipeline
 
-Use a fresh working copy and Python 3.14.4. Install the packages in `requirements.txt`. Place the authorized external file at `data/raw/arxiv_external_messy.csv`. For an offline run, restore the original `data/raw/202607010000_202608312359/` directory with its cached JSON pages. Run these commands from the project root.
+Use a fresh working copy and Python 3.14.4. Install the packages in `requirements.txt`. Place the external evaluation file supplied by Northwestern at `data/raw/arxiv_external_messy.csv`. For an offline run, restore the original `data/raw/202607010000_202608312359/` directory with its cached JSON pages. Run these commands from the project root.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -53,7 +51,7 @@ For a fresh collection, run `python code/01_collect_data.py` before step 02. Thi
 
 ## Reproduce the selected model locally
 
-The review script uses Python 3.14.4 and the original authorized inputs. Point it at the directory containing data/clean/collected.csv, data/clean/external.csv, results/split.csv and results/folds.csv.
+The review script uses Python 3.14.4 and the original inputs. Point it at the directory containing data/clean/collected.csv, data/clean/external.csv, results/split.csv and results/folds.csv.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -64,7 +62,7 @@ The script checks paper IDs, split membership and sample counts. It joins titles
 
 Keep the selection fixed when checking results. Repeated tuning against either evaluation set would bias the estimate. ID checks cannot rule out related papers with different IDs.
 
-The seven source files in `code/` are unchanged. The standalone [review script](evaluate.py) is separate. Raw records, row-level predictions, authorized course inputs and trained models remain outside this repository.
+The seven source files in `code/` are unchanged. The standalone [review script](evaluate.py) is separate. Raw records, row-level predictions, course inputs and trained models remain outside this repository.
 
 ## Citations
 
