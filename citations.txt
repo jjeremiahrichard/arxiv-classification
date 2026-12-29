@@ -1,0 +1,5 @@
+Northwestern IEMS 304 individual final project · Jeremiah Richard
+
+Data sources include arXiv API metadata and the external evaluation file supplied by Northwestern. The original project used course materials and starter snippets. The private review script uses pandas and scikit-learn.
+
+OpenAI Codex helped prepare the standalone logistic regression replay and the README. The assignment prohibits sharing code, data files and results.
